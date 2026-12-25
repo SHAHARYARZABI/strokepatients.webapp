@@ -224,6 +224,15 @@ flowchart TD
     J --> K[Patient UI displays caregiver response]
 ```
 
+```mermaid
+flowchart LR
+    Created[created] --> Delivered[delivered]
+    Delivered --> Answered[answered]
+    Answered --> Closed[closed]
+    Created --> Cancelled[cancelled]
+    Delivered --> Cancelled
+```
+
 Supported request stages: `created`, `delivered`, `answered`, `closed`, `cancelled`.
 
 ## 17. Real-Time WebSocket Communication
