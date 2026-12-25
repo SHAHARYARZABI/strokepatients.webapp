@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient — Stroke Patients</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="gazeDot" class="gaze-dot" aria-hidden="true"><div id="gazeDotCore" class="gaze-dot-core"></div></div>
+
+  <header class="topbar">
+    <a class="brand-wrap" href="/">
+      <span class="brand-mark">SP</span>
+      <span>Stroke Patients</span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+    <nav class="nav">
+      <a href="/">Overview</a>
+      <a href="/patient" class="active">Patient</a>
+      <a href="/caretaker">Caretaker</a>
+      <a href="/setup">Setup</a>
+    </nav>
+    <button id="langToggle" class="btn">Roman Urdu</button>
+  </header>
+
+  <main class="container">
+    <div class="control-strip">
+      <div class="status-inline">
+        <strong id="screenTitle">Choose a Need Category</strong>
+        <span>·</span>
+        <span id="statusBar">Connecting...</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem; min-width:0; max-width:100%;">
+        <div id="methodTabs" class="method-tabs" style="min-width:0;"></div>
+        <button id="camBtn" class="btn">Start Camera</button>
+      </div>
+    </div>
+
+    <div id="voiceBanner" class="banner-voice" style="display:none;"></div>
+    <div id="replyBanner" class="banner" style="display:none;"></div>
+    <div id="cancelBanner" class="banner banner-amber" style="display:none;"></div>
+    <div id="cooldownBanner" class="banner banner-sky" style="display:none;"></div>
+
+    <section id="tileContainer"></section>
+
+    <footer class="patient-footer">
+      <div style="display:flex; align-items:center; gap:0.85rem; flex-wrap:wrap; min-width:0;">
+        <video id="camVideo" playsinline muted style="display:none; width:84px; height:58px; border-radius:10px; border:1px solid var(--border-strong); transform:scaleX(-1); object-fit:cover;"></video>
+        <div>
+          <p id="camInfo" style="margin:0; font-size:0.82rem; color:var(--muted);">Easiest options: tap any tile, rest pointer (Hover Dwell), press keys 1–8, or switch to Voice.</p>
+          <div id="camControls" style="display:none; align-items:center; gap:0.6rem; flex-wrap:wrap; margin-top:0.45rem;"></div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:0.6rem;">
+        <button id="nextBtn" class="btn" style="padding:0.85rem 1.25rem; font-size:0.95rem;">Next</button>
+        <button id="selectBtn" class="btn btn-primary" style="padding:0.85rem 1.6rem; font-size:0.95rem;">Select (Space)</button>
+      </div>
+    </footer>
+  </main>
+
+  <div id="pairGate" style="display:none; position:fixed; inset:0; z-index:100; background:rgba(247,249,252,0.97); align-items:center; justify-content:center; padding:1.25rem; overflow-y:auto;">
+    <form id="pairForm" class="card" style="max-width:430px; width:100%; display:flex; flex-direction:column; gap:0.75rem; text-align:center;">
+      <span class="brand-mark" style="margin:0 auto; width:48px; height:48px; font-size:1.15rem;">SP</span>
+      <h1 style="margin:0; font-size:1.5rem; color:var(--primary);">Connect Patient Device</h1>
+      <p class="muted" style="margin:0;">Enter the 6-character pairing code from your caregiver or admin.</p>
+      <input id="pairCodeInput" maxlength="6" autocomplete="off" spellcheck="false" placeholder="7K2Q9M" aria-label="Pairing code" style="width:100%; padding:0.9rem 1rem; border-radius:12px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text); font:inherit; font-size:1.5rem; font-weight:700; letter-spacing:0.35em; text-align:center; text-transform:uppercase;" />
+      <button id="pairSubmitBtn" class="btn btn-primary" type="submit" style="padding:0.9rem 1.2rem;">Connect Device</button>
+      <p id="pairError" class="meta" style="color:#B91C1C; margin:0; min-height:1.1rem;" role="alert"></p>
+      <p class="meta" style="margin:0;">Not paired yet? Ask your caregiver or admin to generate a pairing code in the caregiver app or admin dashboard.</p>
+    </form>
+  </div>
+
+  <script>window.SP_API_BASE = "http://10.0.2.2:8000";</script>
+  <script type="module" src="./patient.js"></script>
+</body>
+</html>

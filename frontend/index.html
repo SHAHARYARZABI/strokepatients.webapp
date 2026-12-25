@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stroke Patients — Assistive Communication</title>
+  <meta name="description" content="Stroke Patients helps people experiencing communication difficulties express everyday needs through accessible interaction methods and connect with caregivers." />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar site-header">
+    <a class="brand-wrap" href="/">
+      <span class="brand-mark">SP</span>
+      <span>Stroke Patients</span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+    <nav class="nav">
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#how">How It Works</a>
+      <a href="/patient">Patient</a>
+      <a href="/caretaker">Caretaker</a>
+      <a href="/setup">Setup</a>
+      <a href="/admin">Admin</a>
+    </nav>
+    <a class="btn btn-primary" href="/patient">Open Patient Screen</a>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid-2">
+        <div>
+          <p class="meta" style="color:var(--secondary); margin-bottom:0.75rem;">Real-Time Assistive Communication · Browser-Based</p>
+          <h1>A Voice for Every Need. A Connection That Matters.</h1>
+          <p class="lead">Stroke Patients helps people experiencing communication difficulties express their everyday needs through accessible interaction methods and connect with their caregivers.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="/patient" style="padding:0.8rem 1.5rem;">Open Patient Screen</a>
+            <a class="btn" href="/caretaker" style="padding:0.8rem 1.5rem;">Open Caretaker Dashboard</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Patient interface preview">
+          <div class="mock-row">
+            <div class="mock-tile" style="background:rgba(239,68,68,0.12);border-color:rgba(248,113,113,0.45);">
+              <strong style="color:#991B1B;">Body &amp; Comfort</strong>
+              <div class="meta" style="margin-top:0.4rem;">Water · Toilet · Breathing</div>
+            </div>
+            <div class="mock-tile" style="background:rgba(245,158,11,0.12);border-color:rgba(251,191,36,0.45);">
+              <strong style="color:#92400E;">Safety &amp; Support</strong>
+              <div class="meta" style="margin-top:0.4rem;">Help · Pain · Call nurse</div>
+            </div>
+          </div>
+          <div class="mock-row">
+            <div class="mock-tile" style="background:rgba(20,184,166,0.12);border-color:rgba(45,212,191,0.45);">
+              <strong style="color:#0F766E;">People &amp; Love</strong>
+              <div class="meta" style="margin-top:0.4rem;">Family · Company</div>
+            </div>
+            <div class="mock-tile" style="background:rgba(56,189,248,0.12);border-color:rgba(125,211,252,0.45);">
+              <strong style="color:#1E40AF;">Respect &amp; Choice</strong>
+              <div class="meta" style="margin-top:0.4rem;">Decision · Privacy</div>
+            </div>
+          </div>
+          <div class="mock-tile" style="background:rgba(167,139,250,0.12);border-color:rgba(196,181,253,0.45);">
+            <strong style="color:#5B21B6;">Hope &amp; Purpose</strong>
+            <div class="meta" style="margin-top:0.4rem;">Motivation · Rest</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Problem -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title">The Problem</h2>
+        <p class="section-sub">Some stroke survivors experience difficulty speaking or expressing everyday needs. This can make simple requests hard to communicate and may increase frustration for both the patient and the caregiver.</p>
+        <div class="grid-2">
+          <div class="card-feature">
+            <h3>Communication barriers</h3>
+            <p>Everyday needs such as water, comfort, safety or company can be difficult to express when speech is affected.</p>
+          </div>
+          <div class="card-feature">
+            <h3>Caregiver load</h3>
+            <p>Caregivers need clear, timely signals so they can respond with confidence and respect.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solution -->
+    <section class="section alt">
+      <div class="container">
+        <h2 class="section-title">The Solution</h2>
+        <p class="section-sub">Stroke Patients provides a simple, accessible interface where a patient selects a need and the caregiver receives a real-time alert with a ready-to-send message and reply options.</p>
+        <div class="grid-3">
+          <div class="card-feature">
+            <div class="icon">1</div>
+            <h3>Patient selects a need</h3>
+            <p>Large, color-coded tiles group everyday needs into five categories.</p>
+          </div>
+          <div class="card-feature">
+            <div class="icon">2</div>
+            <h3>System prepares a message</h3>
+            <p>A short, polite message is generated with a safe template fallback.</p>
+          </div>
+          <div class="card-feature">
+            <div class="icon">3</div>
+            <h3>Caregiver responds</h3>
+            <p>The caregiver sees the request and replies with one tap.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how" class="section">
+      <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-sub">The complete workflow from patient need to caregiver response.</p>
+        <div class="workflow">
+          <div class="step"><div class="step-num">1</div><h4>Patient opens app</h4><p>The patient screen loads with need categories.</p></div>
+          <div class="step"><div class="step-num">2</div><h4>Selects a need</h4><p>By touch, voice, keys, blink, gaze or gesture.</p></div>
+          <div class="step"><div class="step-num">3</div><h4>System processes</h4><p>Message is prepared and sent in real time.</p></div>
+          <div class="step"><div class="step-num">4</div><h4>Caregiver receives</h4><p>Alert appears on the caregiver dashboard.</p></div>
+          <div class="step"><div class="step-num">5</div><h4>Caregiver responds</h4><p>Reply is shown back to the patient.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interaction methods -->
+    <section id="features" class="section alt">
+      <div class="container">
+        <h2 class="section-title">Existing Interaction Methods</h2>
+        <p class="section-sub">Stroke Patients supports several input methods so it can adapt to different abilities. Availability depends on device and browser support.</p>
+        <div class="interaction-list">
+          <div class="interaction-item"><div class="icon">T</div><h4>Touch</h4><p>Tap tiles directly on the screen.</p></div>
+          <div class="interaction-item"><div class="icon">V</div><h4>Voice</h4><p>Speak a tile number or Yes/No.</p></div>
+          <div class="interaction-item"><div class="icon">K</div><h4>Keyboard</h4><p>Use keys 1–8, arrows and space.</p></div>
+          <div class="interaction-item"><div class="icon">B</div><h4>Blink</h4><p>Long blink to select with camera.</p></div>
+          <div class="interaction-item"><div class="icon">G</div><h4>Eye Gaze</h4><p>Dwell on a tile with gaze.</p></div>
+          <div class="interaction-item"><div class="icon">F</div><h4>Facial Gestures</h4><p>Smile, brow or mouth open.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Patient showcase -->
+    <section class="section">
+      <div class="container showcase">
+        <div>
+          <h2 class="section-title">Patient Interface</h2>
+          <p class="section-sub" style="margin-bottom:1rem;">Large, color-coded tiles grouped into five need categories. Supports 30 communication needs in English and Roman Urdu.</p>
+          <ul style="color:var(--muted); line-height:1.8; padding-left:1.2rem;">
+            <li>Simple navigation with back and Something Else options.</li>
+            <li>Yes/No answer screen for caregiver questions.</li>
+            <li>Clear selected and scan states.</li>
+          </ul>
+          <a class="btn btn-primary" href="/patient" style="margin-top:1rem;">Open Patient Screen</a>
+        </div>
+        <div class="showcase-visual">
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0.6rem;">
+            <div class="mock-tile" style="background:rgba(239,68,68,0.12);border-color:rgba(248,113,113,0.45);"><strong style="color:#991B1B;font-size:0.9rem;">Body &amp; Comfort</strong></div>
+            <div class="mock-tile" style="background:rgba(245,158,11,0.12);border-color:rgba(251,191,36,0.45);"><strong style="color:#92400E;font-size:0.9rem;">Safety &amp; Support</strong></div>
+            <div class="mock-tile" style="background:rgba(20,184,166,0.12);border-color:rgba(45,212,191,0.45);"><strong style="color:#0F766E;font-size:0.9rem;">People &amp; Love</strong></div>
+            <div class="mock-tile" style="background:rgba(56,189,248,0.12);border-color:rgba(125,211,252,0.45);"><strong style="color:#1E40AF;font-size:0.9rem;">Respect &amp; Choice</strong></div>
+          </div>
+          <div class="mock-tile" style="margin-top:0.6rem;background:rgba(167,139,250,0.12);border-color:rgba(196,181,253,0.45);"><strong style="color:#5B21B6;font-size:0.9rem;">Hope &amp; Purpose</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Caregiver showcase -->
+    <section class="section alt">
+      <div class="container showcase reverse">
+        <div>
+          <h2 class="section-title">Caregiver Dashboard</h2>
+          <p class="section-sub" style="margin-bottom:1rem;">Incoming patient requests appear in real time with message text, urgency and reply options.</p>
+          <ul style="color:var(--muted); line-height:1.8; padding-left:1.2rem;">
+            <li>Sound and vibration alerts for new requests.</li>
+            <li>Three predefined replies per need.</li>
+            <li>Ask Yes/No questions directly to the patient.</li>
+          </ul>
+          <a class="btn btn-primary" href="/caretaker" style="margin-top:1rem;">Open Caretaker Dashboard</a>
+        </div>
+        <div class="showcase-visual">
+          <div class="card" style="margin-bottom:0.6rem;">
+            <div class="meta">Urgent · physiological · 12:34 · template · delivered</div>
+            <h3 style="margin:0.4rem 0 0.2rem;font-size:1.1rem;">Water</h3>
+            <p style="margin:0;font-size:0.9rem;">Could you please bring me a small sip of water?</p>
+            <div class="reply-row" style="margin-top:0.6rem;">
+              <span class="btn" style="font-size:0.75rem;padding:0.35rem 0.7rem;">Bringing water now</span>
+              <span class="btn" style="font-size:0.75rem;padding:0.35rem 0.7rem;">Warm or cool water?</span>
+            </div>
+          </div>
+          <div class="card" style="opacity:0.7;">
+            <div class="meta">high · safety · 12:30 · template · answered</div>
+            <h3 style="margin:0.4rem 0 0.2rem;font-size:1.1rem;">Help</h3>
+            <p style="margin:0;font-size:0.9rem;">Please come and help me.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI assistance -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">AI Assistance</h2>
+        <p class="section-sub">Stroke Patients can generate a short, polite message for a selected need. It uses an online or local model when available and falls back to a safe template within a strict time limit. It is not medical AI.</p>
+        <div class="notice">
+          <strong>Responsible design:</strong> Messages are short assistive phrases for caregiver communication. They do not provide diagnosis, treatment or medicine advice.
+        </div>
+      </div>
+    </section>
+
+    <!-- Language support -->
+    <section class="section alt">
+      <div class="container">
+        <h2 class="section-title">Language Support</h2>
+        <p class="section-sub">The interface supports English and Roman Urdu. Need labels and messages are available in both.</p>
+        <div class="grid-2">
+          <div class="card-feature"><h3>English</h3><p>Clear, simple English messages for everyday needs.</p></div>
+          <div class="card-feature"><h3>Roman Urdu</h3><p>Urdu written in Latin script for accessibility.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technology -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Technology</h2>
+        <p class="section-sub">Built with the following technologies, as implemented in the project.</p>
+        <div class="tech-list">
+          <span class="tech-chip">FastAPI</span>
+          <span class="tech-chip">Uvicorn</span>
+          <span class="tech-chip">WebSockets</span>
+          <span class="tech-chip">HTML / CSS / JavaScript</span>
+          <span class="tech-chip">MediaPipe (browser)</span>
+          <span class="tech-chip">Gemini / Ollama (optional)</span>
+          <span class="tech-chip">Python</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Responsible use -->
+    <section class="section alt">
+      <div class="container">
+        <div class="notice">
+          <strong>Responsible Use:</strong> Stroke Patients is an academic prototype developed as a Final Year Project. It is not a replacement for professional medical care or emergency services. In an emergency, contact local emergency services immediately.
+        </div>
+      </div>
+    </section>
+
+    <!-- Setup CTA -->
+    <section class="section">
+      <div class="container" style="text-align:center;">
+        <h2 class="section-title">Get Started</h2>
+        <p class="section-sub" style="margin-left:auto;margin-right:auto;">Configure language, selection method and camera calibration before use.</p>
+        <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="/setup">Setup &amp; Calibration</a>
+          <a class="btn" href="/patient">Open Patient Screen</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Stroke Patients</h4>
+          <p>Assistive communication for people experiencing communication difficulties. Academic Final Year Project.</p>
+        </div>
+        <div>
+          <h4>Application</h4>
+          <p><a href="/patient">Patient</a></p>
+          <p><a href="/caretaker">Caretaker</a></p>
+          <p><a href="/setup">Setup</a></p>
+          <p><a href="/admin">Admin Dashboard</a></p>
+        </div>
+        <div>
+          <h4>Learn</h4>
+          <p><a href="#about">About</a></p>
+          <p><a href="#features">Features</a></p>
+          <p><a href="#how">How It Works</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© Stroke Patients — Final Year Project</span>
+        <span>Not a replacement for professional medical care.</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    document.querySelectorAll('.nav a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var nav = document.querySelector('.nav');
+        if (nav) nav.classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>

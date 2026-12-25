@@ -1,0 +1,42 @@
+# Secrets / credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Toolchains / local SDKs
+.toolchain/
+jdk/
+android-sdk/
+
+# Dependencies / build outputs
+node_modules/
+mobile/node_modules/
+mobile-patient/node_modules/
+mobile/android/build/
+mobile-patient/android/build/
+mobile/android/.gradle/
+mobile-patient/android/.gradle/
+mobile/android/app/build/
+mobile-patient/android/app/build/
+mobile/android/capacitor-cordova-android-plugins/build/
+mobile-patient/android/capacitor-cordova-android-plugins/build/
+
+# Capacitor generated
+mobile/android/app/src/main/assets/public/
+mobile-patient/android/app/src/main/assets/public/
+
+# Temp / logs
+*.log
+*.tmp
+__pycache__/
+.pytest_cache/
+*.bak
+styles.css.bak
+
+# Freebuff / local
+.freebuff/
+codebuff-process-*/
+/.qa_view/

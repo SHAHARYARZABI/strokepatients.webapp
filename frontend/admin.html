@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Stroke Patients</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/admin.css" />
+</head>
+<body class="adm-body">
+  <div id="bootView" class="adm-login">
+    <div class="card adm-login-card">
+      <div class="brand-wrap"><span class="brand-mark">SP</span><span>Stroke Patients</span></div>
+      <p class="muted">Loading admin dashboard…</p>
+    </div>
+  </div>
+
+  <div id="loginView" class="adm-login" hidden>
+    <form id="loginForm" class="card adm-login-card">
+      <div class="brand-wrap"><span class="brand-mark">SP</span><span>Stroke Patients</span></div>
+      <h1>Admin Dashboard</h1>
+      <p class="muted">Sign in with your administrator account.</p>
+      <label class="adm-label" for="loginEmail">Email</label>
+      <input id="loginEmail" class="adm-input" type="email" autocomplete="username" required />
+      <label class="adm-label" for="loginPassword">Password</label>
+      <input id="loginPassword" class="adm-input" type="password" autocomplete="current-password" required />
+      <button id="loginBtn" class="btn btn-primary adm-block" type="submit">Sign In</button>
+      <p id="loginError" class="adm-error" role="alert"></p>
+    </form>
+  </div>
+
+  <div id="appView" class="adm-shell" hidden>
+    <aside class="adm-side">
+      <a class="brand-wrap" href="/"><span class="brand-mark">SP</span><span>Stroke Patients</span></a>
+      <p class="adm-side-label">Administration</p>
+      <nav id="nav" class="adm-nav">
+        <button data-section="overview" class="active">Overview</button>
+        <button data-section="patients">Patients</button>
+        <button data-section="caregivers">Caregivers</button>
+        <button data-section="requests">Requests</button>
+        <button data-section="history">Communication History</button>
+        <button data-section="devices">Devices &amp; Pairing</button>
+        <button data-section="notifications">Notifications</button>
+        <button data-section="audit">Audit Logs</button>
+        <button data-section="settings">Settings</button>
+      </nav>
+      <div class="adm-side-foot">
+        <div id="userName" class="adm-user"></div>
+        <button id="logoutBtn" class="btn adm-block">Sign Out</button>
+      </div>
+    </aside>
+    <main class="adm-main">
+      <header class="adm-head">
+        <div>
+          <p class="adm-crumb">Stroke Patients · Admin</p>
+          <h1 id="pageTitle">Overview</h1>
+        </div>
+        <button id="refreshBtn" class="btn">Refresh</button>
+      </header>
+      <section id="section-overview" class="adm-section"></section>
+      <section id="section-patients" class="adm-section" hidden></section>
+      <section id="section-caregivers" class="adm-section" hidden></section>
+      <section id="section-requests" class="adm-section" hidden></section>
+      <section id="section-history" class="adm-section" hidden></section>
+      <section id="section-devices" class="adm-section" hidden></section>
+      <section id="section-notifications" class="adm-section" hidden></section>
+      <section id="section-audit" class="adm-section" hidden></section>
+      <section id="section-settings" class="adm-section" hidden></section>
+    </main>
+  </div>
+
+  <div id="modal" class="adm-modal" hidden>
+    <div class="adm-modal-card card" role="dialog" aria-modal="true">
+      <div class="adm-modal-head">
+        <h2 id="modalTitle"></h2>
+        <button id="modalClose" class="btn">Close</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="adm-toast" hidden role="status"></div>
+  <script src="/static/admin.js"></script>
+</body>
+</html>

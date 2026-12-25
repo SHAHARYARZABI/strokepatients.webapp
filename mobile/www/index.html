@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Caretaker — Stroke Patients</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand-wrap" href="/">
+      <span class="brand-mark">SP</span>
+      <span>Stroke Patients</span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+    <nav class="nav">
+      <a href="/">Overview</a>
+      <a href="#">Patient</a>
+      <a href="/caretaker" class="active">Caretaker</a>
+      <a href="#">Setup</a>
+      <a href="#">Admin</a>
+    </nav>
+    <span id="profilePill" class="meta" style="display:none;"></span>
+    <button id="logoutBtn" class="btn" style="display:none;">Sign Out</button>
+  </header>
+
+  <div id="loginView" class="container" style="max-width:440px;">
+    <div class="card" style="margin-top:1.5rem;">
+      <h1 style="margin:0 0 0.25rem; font-size:1.5rem; color:var(--primary);">Caregiver Sign In</h1>
+      <p class="muted" style="margin:0 0 1rem;">Sign in to see only the patients assigned to you.</p>
+      <form id="loginForm" style="display:flex; flex-direction:column; gap:0.6rem;">
+        <label class="meta" for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" autocomplete="username" required style="padding:0.7rem 0.85rem; border-radius:10px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text);font:inherit;" />
+        <label class="meta" for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" required style="padding:0.7rem 0.85rem; border-radius:10px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text);font:inherit;" />
+        <button id="loginBtn" type="submit" class="btn btn-primary" style="margin-top:0.5rem;">Sign In</button>
+        <p id="loginError" class="meta" style="color:#B91C1C; margin:0; min-height:1.1rem;" role="alert"></p>
+      </form>
+    </div>
+  </div>
+
+  <main id="appView" class="container" hidden>
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.25rem;">
+      <div>
+        <h1 style="margin:0; font-size:1.8rem; color:var(--primary);">Caretaker Dashboard</h1>
+        <p id="connInfo" class="muted" style="margin:0.3rem 0 0;">Connecting...</p>
+      </div>
+      <div id="statsLine" class="meta">0 open · 0 answered · 0 total</div>
+    </div>
+
+    <div class="card" style="margin-bottom:1rem;">
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:flex-end;">
+        <div style="flex:1; min-width:200px;">
+          <label class="meta" for="patientSelect">Assigned patient</label>
+          <select id="patientSelect" style="width:100%; padding:0.65rem 0.85rem; border-radius:10px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text);font:inherit;"></select>
+        </div>
+        <button id="refreshBtn" class="btn">Refresh</button>
+        <button id="newPatientBtn" class="btn">+ New Patient</button>
+        <button id="pairBtn" class="btn">Pair Device</button>
+      </div>
+      <p id="patientMeta" class="meta" style="margin:0.6rem 0 0;"></p>
+      <div id="pairResult" style="display:none; margin-top:0.75rem; padding:0.85rem 1rem; border-radius:12px; background:var(--soft-blue); border:1px solid rgba(37,99,235,0.25); font-size:0.9rem;"></div>
+    </div>
+
+    <div id="createPatientCard" class="card" style="display:none; margin-bottom:1rem;">
+      <strong style="color:var(--primary);">Create Patient Profile</strong>
+      <p class="meta" style="margin:0.25rem 0 0.75rem;">The new patient is linked to your account automatically. An admin can change assignments later.</p>
+      <form id="createPatientForm" style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:flex-end;">
+        <div style="flex:1; min-width:170px;">
+          <label class="meta" for="newPatientName">Patient name</label>
+          <input id="newPatientName" required maxlength="100" style="width:100%; padding:0.65rem 0.85rem; border-radius:10px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text);font:inherit;" />
+        </div>
+        <div>
+          <label class="meta" for="newPatientLang">Language</label>
+          <select id="newPatientLang" style="padding:0.65rem 0.85rem; border-radius:10px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text);font:inherit;">
+            <option value="en">English</option>
+            <option value="ur">Roman Urdu</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Create Patient</button>
+        <button type="button" id="cancelCreateBtn" class="btn">Cancel</button>
+      </form>
+      <p id="createPatientError" class="meta" style="color:#B91C1C; margin:0.5rem 0 0;"></p>
+    </div>
+
+    <div class="card ask">
+      <strong style="font-size:0.95rem; color:var(--primary);">Ask Patient (Yes / No)</strong>
+      <p class="meta" style="margin:0.25rem 0 0;">Tap a quick question or type your own to open YES/NO on the patient screen.</p>
+      <div id="quickChips" class="reply-row"></div>
+      <form id="askForm" style="display:flex; gap:0.5rem; margin-top:0.85rem; flex-wrap:wrap;">
+        <input id="askInput" type="text" placeholder="Type a short yes/no question..." maxlength="220" style="flex:1; min-width:160px; padding:0.65rem 0.85rem; border-radius:10px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text);font:inherit;" />
+        <button class="btn btn-primary" type="submit">Ask Patient</button>
+      </form>
+    </div>
+
+    <div id="askStatus" class="banner" style="display:none; margin-bottom:1rem;" role="status"></div>
+
+    <div id="feed"></div>
+  </main>
+
+  <script>window.SP_API_BASE = 'http://10.0.2.2:8000';</script>
+  <script src="./native-push.js"></script>
+  <script src="./caretaker.js"></script>
+</body>
+</html>

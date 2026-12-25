@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Stroke Patients Caregiver</string>
+    <string name="title_activity_main">Stroke Patients Caregiver</string>
+    <string name="package_name">com.strokepatients.caregiver</string>
+    <string name="custom_url_scheme">com.strokepatients.caregiver</string>
+</resources>
