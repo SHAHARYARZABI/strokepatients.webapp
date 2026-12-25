@@ -1,3 +1,7 @@
+<img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/f5b1f955-99bb-4e2a-9868-7308497734dd" />
+
+
+
 # Stroke Patients
 
 **An assistive communication platform for stroke patients and their caregivers.**
@@ -498,3 +502,4 @@ Detailed technical documents in the repository root:
 - `STROKE_PATIENTS_QA_REPORT.md`
 - `STROKE_PATIENTS_COMPLETE_SYSTEM_AUDIT.md`
 - `STROKE_PATIENTS_PATIENT_IDENTITY_ARCHITECTURE_AUDIT.md`
+
