@@ -1,6 +1,5 @@
 {
   "version": 2,
-  "public": true,
   "cleanUrls": true,
   "trailingSlash": false,
   "outputDirectory": "frontend",
@@ -8,14 +7,6 @@
     {
       "source": "/static/:path*",
       "destination": "/:path*"
-    },
-    {
-      "source": "/api/:path*",
-      "destination": "https://REPLACE-WITH-BACKEND-HOST/api/:path*"
-    },
-    {
-      "source": "/ws",
-      "destination": "https://REPLACE-WITH-BACKEND-HOST/ws"
     }
   ],
   "headers": [
