@@ -1,0 +1,28 @@
+[project]
+name = "stroke-patients-worker"
+version = "0.1.0"
+description = "Cloudflare Workers deployment for the Stroke Patients FastAPI backend"
+requires-python = ">=3.14.2"
+dependencies = [
+    "fastapi>=0.115.6",
+    "pydantic>=2.10.3",
+    "httpx>=0.28.1",
+    "python-dotenv>=1.0.1",
+    "PyJWT[crypto]>=2.9,<3",
+]
+
+[dependency-groups]
+dev = [
+    "workers-py",
+    "workers-runtime-sdk",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["python_modules", ".venv-workers", ".wrangler", "node_modules", "mobile", "mobile-patient", ".toolchain", "screenshots"]
+
+[tool.vercel]
+entrypoint = "backend.main:app"
