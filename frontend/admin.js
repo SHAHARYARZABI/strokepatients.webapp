@@ -4,6 +4,7 @@ const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const fmtDate = (v) => { if (!v) return "—"; const d = new Date(v); return isNaN(d) ? String(v) : d.toLocaleString(); };
 
 const SESSION_KEY = "sp_admin_session";
+const API_BASE = (window.SP_API_BASE || "").replace(/\/$/, "");
 let cfg = null;
 let session = null;
 let currentSection = "overview";
@@ -50,10 +51,10 @@ async function api(path, opts = {}) {
     headers["Content-Type"] = "application/json";
     body = JSON.stringify(body);
   }
-  let res = await fetch(path, { ...opts, headers, body });
+  let res = await fetch(`${API_BASE}${path}`, { ...opts, headers, body });
   if (res.status === 401 && (await refreshSession())) {
     headers.Authorization = `Bearer ${session.accessToken}`;
-    res = await fetch(path, { ...opts, headers, body });
+    res = await fetch(`${API_BASE}${path}`, { ...opts, headers, body });
   }
   if (!res.ok) {
     let msg = `Request failed (${res.status})`;
@@ -513,7 +514,7 @@ async function loadSettings() {
 /* ---------------- boot ---------------- */
 async function boot() {
   try {
-    cfg = await (await fetch("/api/config")).json();
+    cfg = await (await fetch(`${API_BASE}/api/config`)).json();
     const stored = localStorage.getItem(SESSION_KEY);
     if (stored) {
       try { session = JSON.parse(stored); } catch { session = null; }

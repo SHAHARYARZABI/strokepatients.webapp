@@ -1,5 +1,6 @@
 /* Caregiver client (web + Capacitor). Talks only to the shared FastAPI backend. */
 const API_BASE = (window.SP_API_BASE || "").replace(/\/$/, "");
+const WS_BASE = (window.SP_WS_BASE || API_BASE || location.origin).replace(/\/$/, "").replace(/^http/i, "ws");
 const $ = (sel) => document.querySelector(sel);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmtTime = (v) => { if (!v) return "â€”"; const d = new Date(v); return isNaN(d) ? "" : d.toLocaleTimeString(); };
@@ -286,8 +287,7 @@ async function connectWs(patientId) {
     reconnectTimer = setTimeout(() => { if (session && activePatientId === patientId) connectWs(patientId); }, 3000);
     return;
   }
-  const base = (API_BASE || location.origin).replace(/\/$/, "").replace(/^http/i, "ws");
-  ws = new WebSocket(`${base}/ws?ticket=${encodeURIComponent(ticket)}`);
+  ws = new WebSocket(`${WS_BASE}/ws?ticket=${encodeURIComponent(ticket)}`);
   ws.onopen = () => {
     ws.send(JSON.stringify({ type: "join" }));
     ws.send(JSON.stringify({ type: "subscribe", patientId }));
@@ -351,7 +351,7 @@ async function registerPushToken(token) {
 }
 
 /* ---------------- release checking ---------------- */
-const RELEASE_CHECK_URL = "/api/releases/latest.json";
+const RELEASE_CHECK_URL = `${API_BASE}/api/releases/latest.json`;
 const APP_VERSION = String(window.SP_APP_VERSION || "0");
 const APP_BUILD = String(window.SP_APP_BUILD || "0");
 let latestRelease = null;
@@ -373,7 +373,7 @@ function showUpdateCard(manifest) {
   card.style.display = "block";
   const ver = `${manifest.versionName} (${manifest.versionCode})`;
   const notes = manifest.releaseNotesPath || "";
-  text.innerHTML = `Installed: ${esc(APP_VERSION || "web")} — Latest: ${esc(ver)}<br/>` +
+  text.innerHTML = `Installed: ${esc(APP_VERSION || "web")} ï¿½ Latest: ${esc(ver)}<br/>` +
     (notes ? `Notes: ${esc(notes)}<br/>` : "");
   if (dl) dl.style.display = "inline-block";
   setUpdateStatus("");
@@ -435,7 +435,7 @@ async function downloadUpdate() {
   const dl = document.getElementById("downloadUpdateBtn");
   const st = document.getElementById("updateStatus");
   const apk = latestRelease.apk || {};
-  const url = apk.downloadUrl || `/api/releases/download/stable/${apk.storagePath || ""}`;
+  const url = apk.downloadUrl || `${API_BASE}/api/releases/download/stable/${apk.storagePath || ""}`;
   const sha = String(apk.sha256 || "").toLowerCase();
   if (dl) dl.disabled = true;
   if (st) st.textContent = "Downloading...";

@@ -1,0 +1,51 @@
+# Render Blueprint for the Stroke Patients FastAPI backend.
+#
+# Deploy: Dashboard > New > Blueprint > select this repository (branch main),
+# or run: render blueprints create
+#
+# Secrets use "sync: false" and are entered in the Render Dashboard.
+# Keep a single worker: WebSocket rooms, tickets and rate limits live in memory.
+# The free plan sleeps after 15 minutes without traffic (about 1 minute cold
+# start, in-memory state lost on restart). Upgrade to Starter ($7/month) only
+# with owner approval.
+services:
+  - type: web
+    name: stroke-patients-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: main
+    rootDir: .
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.10"
+      - key: APP_ENV
+        value: production
+      - key: DATA_BACKEND
+        value: supabase
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: SUPABASE_JWKS_URL
+        sync: false
+      - key: SUPABASE_JWT_AUD
+        value: authenticated
+      # Set after the Vercel frontend URL is known, for example:
+      # https://stroke-patients.vercel.app
+      - key: CORS_ORIGINS
+        sync: false
+      - key: WS_TICKET_TTL_SEC
+        value: "60"
+      - key: PAIRING_TTL_MIN
+        value: "15"
+      - key: PATIENT_SESSION_DAYS
+        value: "30"
+      - key: RELEASE_BUCKET
+        value: stroke-patients-releases

@@ -15,11 +15,13 @@ let liveSignal = 0.2;
 
 const token = () => localStorage.getItem("sp_patient_session") || "";
 
+const API_BASE = (window.SP_API_BASE || "").replace(/\/$/, "");
+
 async function api(path, opts = {}) {
   const headers = { ...(opts.headers || {}) };
   if (token()) headers["X-Patient-Session"] = token();
   if (opts.body) headers["Content-Type"] = "application/json";
-  const res = await fetch(path, { ...opts, headers, body: opts.body ? JSON.stringify(opts.body) : undefined });
+  const res = await fetch(`${API_BASE}${path}`, { ...opts, headers, body: opts.body ? JSON.stringify(opts.body) : undefined });
   if (!res.ok) {
     let msg = "Request failed";
     try { const d = await res.json(); if (typeof d.detail === "string") msg = d.detail; } catch (_) {}

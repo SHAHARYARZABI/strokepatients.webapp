@@ -133,3 +133,14 @@ cd android && gradlew.bat assembleDebug
 - Backend: keep the previous release deployable; do not run schema-breaking migrations during a demo.
 - APK: keep the previous APK version available for caregivers.
 - Secrets rotation: rotate Supabase secret key / Firebase service account / Gemini key immediately if exposed; update backend env only.
+
+## 11. Split Hosting: Vercel Frontend + Render Backend (prepared 2026-12-26)
+
+- `render.yaml` (repo root) defines the Render Blueprint: Python runtime, root directory `.`, build `pip install -r requirements.txt`, start `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`, health check `/api/health`, single worker, plan `free`, region `frankfurt`.
+- `.python-version` pins Python `3.12.10`.
+- Secrets (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `SUPABASE_JWKS_URL`, `CORS_ORIGINS`) use `sync: false` in `render.yaml`. Enter their values in the Render Dashboard; source values from local `.env`.
+- `CORS_ORIGINS` must be the final Vercel origin (for example `https://<project>.vercel.app`) with no trailing slash.
+- `frontend/config.js` holds public runtime URLs. Leave `SP_API_BASE` empty when FastAPI serves the frontend. For split hosting set `window.SP_API_BASE = "https://<render-service>.onrender.com"`. `SP_WS_BASE` is optional and defaults to `SP_API_BASE`.
+- `vercel.json` has no `/api/*` or `/ws` rewrites. The browser calls the Render URL directly (REST and WSS); Vercel does not proxy WebSockets.
+- Render free plan sleeps after 15 minutes without traffic, takes about 1 minute to wake, and loses in-memory WebSocket tickets on sleep or restart. Upgrade to Starter ($7/month) only with owner approval.
+- Steps: (1) `render login` then `render blueprints create`, or Dashboard > New > Blueprint. (2) Enter env values and wait for `/api/health` to return `ok: true` and `dataBackend: "supabase"`. (3) `vercel login` then `vercel --prod` from repo root. (4) Put the Render URL in `frontend/config.js`, set `CORS_ORIGINS` to the Vercel URL, commit and redeploy both.

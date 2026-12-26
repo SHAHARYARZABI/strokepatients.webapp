@@ -1,6 +1,8 @@
 import { iconSvg } from "/static/icons.js";
 import { startLocalTracker } from "/static/tracker.js";
 
+const API_BASE = (window.SP_API_BASE || "").replace(/\/$/, "");
+
 const METHOD_LIST = [
   { id: "pointer_dwell", en: "Hover Dwell", ur: "Hover Dwell" },
   { id: "voice", en: "Voice", ur: "Awaz" },
@@ -580,7 +582,7 @@ async function connectWs() {
   if (!patientToken) { showPairGate(); return; }
   let ticket = "";
   try {
-    const res = await fetch("/api/ws/ticket", { method: "POST", headers: { "X-Patient-Session": patientToken } });
+    const res = await fetch(`${API_BASE}/api/ws/ticket`, { method: "POST", headers: { "X-Patient-Session": patientToken } });
     if (res.status === 401) {
       setPatientToken("");
       showPairGate("This device session has expired. Ask for a new pairing code.");
@@ -593,8 +595,8 @@ async function connectWs() {
     setTimeout(connectWs, 2500);
     return;
   }
-  const proto = location.protocol === "https:" ? "wss:" : "ws:";
-  ws = new WebSocket(`${proto}//${location.host}/ws?ticket=${encodeURIComponent(ticket)}`);
+  const wsBase = (window.SP_WS_BASE || API_BASE || location.origin).replace(/\/$/, "").replace(/^http/i, "ws");
+  ws = new WebSocket(`${wsBase}/ws?ticket=${encodeURIComponent(ticket)}`);
   ws.onopen = () => wsSend({ type: "join" });
   ws.onmessage = (ev) => {
     let msg;
@@ -864,7 +866,7 @@ function showPairGate(message = "") {
 }
 
 async function pairWithToken(payload) {
-  const res = await fetch("/api/patient/pair", {
+  const res = await fetch(`${API_BASE}/api/patient/pair`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
@@ -878,7 +880,7 @@ async function pairWithToken(payload) {
 async function startPatientApp() {
   elPairGate.style.display = "none";
   try {
-    const res = await fetch("/api/needs");
+    const res = await fetch(`${API_BASE}/api/needs`);
     if (!res.ok) throw new Error("needs");
     dataset = await res.json();
   } catch (_) {
@@ -930,7 +932,7 @@ elPairForm.addEventListener("submit", async (e) => {
   if (!stored) { showPairGate(); return; }
   patientToken = stored;
   try {
-    const res = await fetch("/api/patient/me", { headers: { "X-Patient-Session": patientToken } });
+    const res = await fetch(`${API_BASE}/api/patient/me`, { headers: { "X-Patient-Session": patientToken } });
     if (!res.ok) throw new Error("expired");
     const me = await res.json();
     if (me.settings) settings = { ...settings, ...me.settings };

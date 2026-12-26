@@ -29,6 +29,8 @@ def main() -> int:
 
     html = (FRONTEND / "caretaker.html").read_text(encoding="utf-8")
     html = html.replace('href="/static/styles.css"', 'href="./styles.css"')
+    # The inline SP_API_BASE script below replaces the web split-hosting config.
+    html = html.replace('<script src="/static/config.js"></script>', '')
     html = html.replace(
         '<script src="/static/caretaker.js"></script>',
         f'<script>window.SP_API_BASE = {api_base!r};</script>\n'
